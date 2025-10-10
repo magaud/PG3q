@@ -1,4 +1,6 @@
-Require Import ssreflect ssrfun ssrbool.
+From Stdlib Require Import ssreflect ssrfun ssrbool.
+From Stdlib Require Import List.
+Import ListNotations.
 
 Require Import PG32.pg32_inductive PG32.pg32_proofs.
 Require Import PG32.pg32_spreads.
@@ -7,9 +9,6 @@ Require Import PG32.pg32_spreads_packings.
 Require Import PG32.pg32_packings_collineations.
 Require Import PG32.pg32_automorphisms.
 Require Import PG32.pg32_decomp_prelude.
-
-Require Import List.
-Import ListNotations.
 
 (* P4 P0 *)
 Lemma is_collineations_descr_B_P4_P0 :

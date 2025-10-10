@@ -15,7 +15,7 @@
 Nicolas MAGAUD (magaud@unistra.fr)
 
 # Compilation instructions
-  - Coq 8.13.2 (October 2021) (using OCaml 4.13.0 via Opam2)
+  - Rocq/Coq 9.0.0
   - PG(3,2): ```make -f CoqMakefile pg32/pg32_packings_two_distinct_classes.vo```
   - PG(3,3): TODO
 

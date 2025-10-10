@@ -1,4 +1,4 @@
-Require Import Setoid ssrbool ssreflect.
+Require Import Bool Setoid ssrbool ssreflect.
 Require Import Generic.lemmas.
    
 Lemma wrapperAB : forall S:Type, forall A B:S,forall le:S->S->bool, forall le_total:(forall x y:S, le x y || le y x), forall P:S-> S -> Type, forall Pwlog:(forall x y:S, le x y -> P x y), forall Psym:(forall x y:S,  P y x -> P x y),  P A B.

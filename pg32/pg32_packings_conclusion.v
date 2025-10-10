@@ -1,11 +1,10 @@
-Require Import ssreflect ssrfun ssrbool.
-Require Import Generic.lemmas.
-Require Import PG32.pg32_inductive.
-Require Import List.
-Require Import PG32.pg32_spreads_packings PG32.pg32_packings.
-
+From Stdlib Require Import ssreflect ssrfun ssrbool.
+From Stdlib Require Import List.
 Import ListNotations.
 
+Require Import Generic.lemmas.
+Require Import PG32.pg32_inductive.
+Require Import PG32.pg32_spreads_packings PG32.pg32_packings.
 Require Import PG32.pg32_packings_part1 PG32.pg32_packings_part2 PG32.pg32_packings_part3 PG32.pg32_packings_part4 PG32.pg32_packings_part5 PG32.pg32_packings_part6.
 
 Lemma abcdef_bool_lr : forall x y z t u v,

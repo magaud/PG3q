@@ -1,7 +1,5 @@
-Require Import ssreflect ssrfun ssrbool.
-(*Require Import Generic.lemmas Generic.wlog.
-Require Import PG32.pg32_inductive PG32.pg32_spreads_packings.*)
-Require Import List.
+From Stdlib Require Import ssreflect ssrfun ssrbool.
+From Stdlib Require Import List.
 Require Import PG32.pg32_spreads_packings PG32.pg32_packings.
 
 Lemma aux_S51 : statement_packings S51.

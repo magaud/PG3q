@@ -1,6 +1,7 @@
-Require Import ssreflect ssrfun ssrbool.
-Require Import Generic.lemmas.
-Require Import Arith.
+From Stdlib Require Import Arith.
+From mathcomp Require Import ssreflect ssrfun ssrbool.
+(*Require Import Generic.lemmas.*)
+
 (* pg32_inductive.v: #points = 15, #lines = 35 *)
 
 Inductive Point :=

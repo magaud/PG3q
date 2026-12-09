@@ -1,9 +1,8 @@
 Require Import ssreflect ssrfun ssrbool.
 Require Import Generic.lemmas Generic.wlog Generic.modulo56.
-Require Import PG32.pg32_inductive PG32.pg32_spreads_packings.
+Require Import PG32.pg32_inductive PG32.pg32_inj_surj_bij PG32.pg32_spreads_packings.
 
-Require Import Lia.
-Require Import Lists.List.
+From Stdlib Require Import Lia List.
 Import ListNotations.
 
 (* all collineations from the n^th to (n+1)^th element of the list of spreads *)
@@ -291,11 +290,6 @@ Definition fl55_0 (l:Line) := match l with L0 => L1 | L1 => L6 | L2 => L4 | L3 =
 
 (* tools to deal with collineations *)
 
-Definition inj {A:Set} {B:Set} (f:A->B) : Prop := forall x y:A, f x = f y -> x = y. 
-Definition surj {A:Set} {B:Set} (f:A->B) : Prop := forall y:B, exists x:A, y=f(x).
-
-Definition bij {A:Set} {B:Set} (f:A->B) : Prop  := (inj f) /\ (surj f).
-
 Definition is_collineation fp fl :=
   ((bij fp) /\ ((bij fl) /\ (forall x l, incid_lp x l -> incid_lp (fp x) (fl l))))%type.
 
@@ -403,7 +397,7 @@ Section P.
   Lemma induction_step :
     (forall n : nat, P (nth (Nat.modulo n (length l)) l []) (nth (Nat.modulo (S n) (length l)) l []))
     <-> (forall p q :nat, P (nth (Nat.modulo p (length l)) l []) (nth (Nat.modulo q (length l)) l [])).
-  Proof.                         
+  Proof.
     intros.
     split.
     (* -> *)
@@ -503,7 +497,7 @@ unfold surj in *.
 destruct (Hsurjp' y).
 destruct (Hsurjp x).
 exists x0.
-rewrite H0 in H.
+rewrite <- H0 in H.
 assumption.
 split.
 split.
@@ -518,7 +512,7 @@ unfold surj in *.
 destruct (Hsurjl' y).
 destruct (Hsurjl x).
 exists x0.
-rewrite H0 in H.
+rewrite <- H0 in H.
 assumption.
 intros.
 apply Hcompat'.

@@ -1,9 +1,9 @@
 Require Import ssreflect ssrfun ssrbool.
 Require Import Generic.lemmas.
-Require Import PG32.pg32_inductive PG32.pg32_spreads_collineations.
-Require Import Lists.List.
+From PG32 Require Import pg32_inductive pg32_inj_surj_bij. (*PG32.pg32_spreads_collineations.*)
+From Stdlib Require Import Arith List.
 Import ListNotations.
-Require Import Arith.
+
 
 Definition fp_0 (p:Point) :=
  match p with

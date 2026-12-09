@@ -1,6 +1,6 @@
 Require Import ssreflect ssrfun ssrbool.
 Require Import Generic.lemmas Generic.wlog Generic.modulo120.
-Require Import PG32.pg32_inductive PG32.pg32_spreads_packings PG32.pg32_spreads_collineations.
+Require Import PG32.pg32_inductive PG32.pg32_inj_surj_bij PG32.pg32_spreads_packings PG32.pg32_spreads_collineations.
 Require Import List.
 Require Import FunInd.
 Require Import Lia.
@@ -1277,13 +1277,9 @@ Proof.
   revert H; rewrite and_bool; intros H.
   destruct H as [HA HB].
   rewrite IHb.
+  simpl. rewrite HA. reflexivity.
   assumption.
-  unfold insert.
-  case_eq (leL x y).
-  reflexivity.
-  rewrite HA.
-  intros; discriminate.
-Qed.    
+Qed.
 
 Lemma sorted_insert : forall x l, sorted l -> sorted (insert x l).
 Proof.
@@ -1394,10 +1390,10 @@ Proof.
   reflexivity.
   
   rewrite IHl.
-  assumption.
-  simpl.
+  simpl.  
   rewrite Hya.
   reflexivity.
+  assumption.
 Qed.
 
 Lemma sort_insert_comm : forall x l, sort (insert x l) = insert x (sort l).
@@ -1406,17 +1402,16 @@ Proof.
   simpl; reflexivity.  
   intros x; simpl.
   case_eq (leL x a); intros.
+  simpl.
   rewrite <- IHl.
   simpl.
   rewrite IHl.
   reflexivity.
-  rewrite <- IHl.
   simpl.
-  rewrite IHl.
-  rewrite IHl.
   rewrite insert_x_y_l.
-  apply sorted_sort_2.
+  rewrite <- IHl.
   reflexivity.
+  apply sorted_sort_2.
 Qed.
 
 Lemma sort_map : forall f a x, sorted x -> sort (map f (insert a x)) = insert (f a) (sort (map f x)).
@@ -1437,22 +1432,28 @@ Proof.
   destruct x.
   assumption.
   apply and_bool_lr in H2; tauto.
-
-  simpl.
-  rewrite sort_insert_comm.
-  rewrite  IHx.
-  inversion H.
-  destruct x.
-  assumption.
-  apply and_bool_lr in H2; tauto.
-  rewrite IHx.
-  inversion H.
-  destruct x.
-  assumption.
-  apply and_bool_lr in H2; tauto.
+  (**)
+  simpl.  rewrite IHx.
   rewrite insert_x_y_l.
-  apply sorted_sort_2.
+  rewrite sort_insert_comm.
+  symmetry.
+  rewrite IHx.
   reflexivity.
+  inversion H.
+  destruct x.
+  assumption.
+  apply and_bool_lr in H2; tauto.
+  apply sorted_sort_2.
+  inversion H.
+  destruct x.
+  assumption.
+  inversion H.
+  destruct x.
+  apply and_bool_lr in H2; tauto.
+  inversion H.
+  destruct x.
+  apply and_bool_lr in H2; tauto.
+  apply and_bool_lr in H2; tauto.
   inversion H.
   destruct x.
   assumption.
@@ -1464,12 +1465,12 @@ Proof.
   intros.
   induction x.
   simpl; reflexivity.
-  simpl.  
+  simpl.
   rewrite sort_insert_comm.
   rewrite IHx.
   rewrite sort_map.
-  apply sorted_sort_2.
   reflexivity.
+  apply sorted_sort_2.
 Qed.
 
 Lemma sort_insert_sort : forall x a f, sort (map f (insert a (sort x))) = sort (insert (f a) (map f (sort x))).
@@ -1477,16 +1478,16 @@ Proof.
   intros.
   rewrite sort_insert_comm.
   rewrite sort_map.
-  apply sorted_sort_2.
   reflexivity.
+  apply sorted_sort_2.
 Qed.
 
-Lemma sort_map_sort : forall x (f :Line->Line), (sort (map f (sort x))=sort (map f x)). 
+Lemma sort_map_sort : forall x (f :Line->Line), (sort (map f (sort x))=sort (map f x)).
 Proof.
   induction x.
   simpl;reflexivity.
-  intros.  
-  rewrite sort_insert_sort.  
+  intros.
+  rewrite sort_insert_sort.
   simpl map.
   rewrite sort_insert_comm.
   simpl.
@@ -1500,7 +1501,7 @@ intros s H.
 repeat match goal with K:In _ _ |- _ => inversion_clear K;  [subst; reflexivity| idtac] end.
 destruct (in_nil H).
 Qed.
-  
+
 Lemma sorted_spreads' : forall s:(list Line), In s spreads -> sort s=s.
 Proof.
 intros s H.
@@ -1630,8 +1631,8 @@ Proof.
   intros.
   rewrite map_id.
   rewrite sorted_spreads'.
-  assumption.
   split; assumption.
+  assumption.
 Qed.
   
 Lemma are_isomorphic_trans :
@@ -1659,7 +1660,7 @@ unfold surj in *.
 destruct (Hsurjp' y).
 destruct (Hsurjp x).
 exists x0.
-rewrite H0 in H.
+rewrite H0. 
 assumption.
 split.
 split.
@@ -1674,7 +1675,7 @@ unfold surj in *.
 destruct (Hsurjl' y).
 destruct (Hsurjl x).
 exists x0.
-rewrite H0 in H.
+rewrite H0.
 assumption.
 intros.
 apply Hcompat'.
@@ -1751,12 +1752,12 @@ Proof.
   exists fp80_83; exists fl80_83; split; [is_col |is_col2].
   exists fp83_85; exists fl83_85; split; [is_col |is_col2].
   exists fp85_86; exists fl85_86; split; [is_col |is_col2].
-  exists fp86_89; exists fl86_89; split; [is_col |is_col2]. 
+  exists fp86_89; exists fl86_89; split; [is_col |is_col2].
   exists fp89_90; exists fl89_90; split; [is_col |is_col2].
   exists fp90_92; exists fl90_92; split; [is_col |is_col2].
   exists fp92_95; exists fl92_95; split; [is_col |is_col2].
   exists fp95_97; exists fl95_97; split; [is_col |is_col2].
-  exists fp97_98; exists fl97_98; split; [is_col |is_col2]. 
+  exists fp97_98; exists fl97_98; split; [is_col |is_col2].
   exists fp98_101; exists fl98_101; split; [is_col |is_col2].
   exists fp101_103; exists fl101_103; split; [is_col |is_col2].
   exists fp103_105; exists fl103_105; split; [is_col |is_col2].
@@ -1832,7 +1833,7 @@ Qed.
 
 Lemma all_isomorphic_lemma1 :  forall t1 t2 : (list (list Line)), In t1 class1 -> In t2 class1 -> are_isomorphic t1 t2.
 Proof.
-  pattern class1; unfold class1; simpl complement.  
+  pattern class1; unfold class1; simpl complement.
   apply (all_equiv (list Line)).
   simpl; lia.
   unfold are_isomorphic.

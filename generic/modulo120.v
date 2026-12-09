@@ -1,6 +1,4 @@
-Require Import Arith.
-Require Import ArithRing.
-Require Import Lia.
+From Stdlib Require Import Arith ArithRing Lia.
 
 Lemma modulo_S120 : forall n:nat,
 (Nat.modulo n 120 = 119 /\ (Nat.modulo (S n) 120 = 0)) \/ (Nat.modulo (S n) 120 = S (Nat.modulo n 120)).
@@ -17,11 +15,9 @@ decompose [and] IHn.
 repeat split; try assumption.
 replace (S (119  + S n)) with ((S n)+(1*120)) by ring.
 replace (119  + S n) with (n+(1*120)) by ring.
-rewrite PeanoNat.Nat.mod_add.
-rewrite PeanoNat.Nat.mod_add.
+rewrite Nat.Div0.mod_add.
+rewrite Nat.Div0.mod_add.
 assumption.
-intro; discriminate. 
-intro; discriminate.
-intuition.
+solve [intuition].
 Qed.
 

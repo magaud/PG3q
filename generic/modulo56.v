@@ -1,5 +1,4 @@
-Require Import Arith.
-Require Import Lia.
+From Stdlib Require Import Arith Lia.
 
 Lemma modulo_S56 : forall n:nat,
 (Nat.modulo n 56 = 55 /\ (Nat.modulo (S n) 56 = 0)) \/ (Nat.modulo (S n) 56 = S (Nat.modulo n 56)).
@@ -16,11 +15,9 @@ decompose [and] IHn; clear IHn.
 repeat (split; [assumption | idtac]).
 replace (S (55  + S n)) with ((S n)+(1*56)) by lia.
 replace (55  + S n) with (n+(1*56)) by lia.
-rewrite PeanoNat.Nat.mod_add.
-rewrite PeanoNat.Nat.mod_add.
+rewrite Nat.Div0.mod_add.
+rewrite Nat.Div0.mod_add.
 assumption.
-lia.
-lia.
-intuition.
+solve [intuition].
 Qed.
 
